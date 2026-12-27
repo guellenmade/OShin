@@ -62,7 +62,7 @@ class SettingsViewModel @Inject constructor(
             try {
                 val jsonString = context.contentResolver.openInputStream(uri)?.use { inputStream ->
                     BufferedReader(InputStreamReader(inputStream)).readText()
-                } ?: throw IllegalStateException("无法读取文件")
+                } ?: throw IllegalStateException(context.getString(R.string.error_cannot_read_file))
 
                 val type = TypeToken.getParameterized(
                     Map::class.java,

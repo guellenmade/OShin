@@ -556,4 +556,18 @@
     <string name="auto_focus_to_next_page">禁止自动滚动到下一APP</string>
     <string name="auto_close_folder">自动关闭桌面文件夹</string>
     <string name="auto_close_folder_summary">从桌面文件夹打开应用返回时自动关闭文件夹</string>
+    <string name="verify_success">验证成功！</string>
+    <string name="verify_dialog_summary">为了尊重开发者的劳动成果，请输入模块下载地址进行验证。模块仅在 GitHub 发布，如在第三方赚钱网盘（如 123 网盘、迅雷等）下载，请举报发布者，谢谢。</string>
+    <string name="verify_input_incorrect">输入内容不正确，请重试！</string>
+    <string name="verify_github_address_label">GitHub 地址</string>
+    <string name="verify_button">验证</string>
+    <string name="permission_partial_granted">获取部分权限成功，但部分权限未正常授予\n这可能会导致部分功能无法正常使用</string>
+    <string name="permission_permanently_denied">被永久拒绝授权，请手动授予读取和写入文件权限</string>
+    <string name="permission_denied">获取读取和写入文件权限失败</string>
+    <string name="clickable_desc">可点击</string>
+    <string name="ad_details_desc">广告详情</string>
+    <string name="error_cannot_read_file">无法读取文件</string>
+    <string name="license_general">通用许可证</string>
+    <string name="error_cannot_open_storage">无法打开存储管理页面</string>
+    <string name="empty_list_text">空空如也~</string>
 </resources>
