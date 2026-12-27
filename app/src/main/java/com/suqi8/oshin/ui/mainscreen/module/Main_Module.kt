@@ -335,7 +335,7 @@ private fun SearchResultsList(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "空空如也~",
+                    text = stringResource(R.string.empty_list_text),
                     fontFamily = FontFamily.Monospace,
                     color = MiuixTheme.colorScheme.onSurfaceVariantActions.copy(alpha = 0.6f)
                 )

@@ -15,9 +15,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.highcapable.yukihookapi.hook.factory.prefs
 import com.suqi8.oshin.BuildConfig
+import com.suqi8.oshin.R
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.basic.TextField
@@ -37,8 +39,11 @@ fun VerifyDialog() {
     }
     var inputText by remember { mutableStateOf("") }
 
+    val verifySuccessText = stringResource(R.string.verify_success)
+    val verifyInputIncorrectText = stringResource(R.string.verify_input_incorrect)
+
     val onVerificationSuccess = {
-        Toast.makeText(context, "验证成功！", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, verifySuccessText, Toast.LENGTH_SHORT).show()
         context.prefs("settings").edit()
             .putString("verifyVersion", currentVersionPrefix).apply()
         show.value = false
@@ -47,7 +52,7 @@ fun VerifyDialog() {
     if (show.value && !BuildConfig.DEBUG) {
         SuperDialog(
             show = show,
-            summary = "为了尊重开发者的劳动成果，请输入模块下载地址进行验证。模块仅在 GitHub 发布，如在第三方赚钱网盘（如 123 网盘、迅雷等）下载，请举报发布者，谢谢。"
+            summary = stringResource(R.string.verify_dialog_summary)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -59,7 +64,7 @@ fun VerifyDialog() {
                         when {
                             inputText.contains("github.com/suqi8/OShin", ignoreCase = true) -> onVerificationSuccess()
                             inputText.contains("github.com/Xposed-Modules-Repo/com.suqi8.oshin", ignoreCase = true) -> onVerificationSuccess()
-                            else -> Toast.makeText(context, "输入内容不正确，请重试！", Toast.LENGTH_SHORT).show()
+                            else -> Toast.makeText(context, verifyInputIncorrectText, Toast.LENGTH_SHORT).show()
                         }
                     }
                 )
@@ -78,7 +83,7 @@ private fun TextVerificationContent(
         TextField(
             value = text,
             onValueChange = onTextChange,
-            label = "GitHub 地址",
+            label = stringResource(R.string.verify_github_address_label),
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
@@ -86,7 +91,7 @@ private fun TextVerificationContent(
             modifier = Modifier.fillMaxWidth(),
             onClick = onVerify,
             colors = ButtonDefaults.textButtonColorsPrimary(),
-            text = "验证"
+            text = stringResource(R.string.verify_button)
         )
     }
 }
